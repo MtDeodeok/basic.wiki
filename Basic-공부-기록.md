@@ -5,8 +5,10 @@
 > 암호화 관련 참고  
 > https://mkyong.com/java/java-sha-hashing-example/
 
-bytesToHex에서 반복 안 돌리고 처리 가능할지 여러가지로 작성해 봤으나
-결국 반복해야 하는 것을 확인
+`src/main/java/com/basic/util/SHAUtils.java`으로 암호화 유틸 분리
+
+> 암호화 진행 중 결과물을 `StringBuilder`와 `for`문 대신 문자열로 변경하는 부분을 `array`의 기본 메서드로 처리를 해보려했지만,  
+> 결과적으로 각 바이트 값을 문자로 변경하기 위한 추가 로직 필요로 기존보다 좋지 않다고 생각하여 참조한 방법대로 구현
 
 MemberServiceImpl에서 연동하기위해 ShaUtils에 @Service를 적용시켜 Bean으로 인식 시킴
 그 후 encodingPw를 만들어 전달받은 pw를 암호화 후 되돌려 받음

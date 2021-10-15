@@ -45,6 +45,7 @@ MemberServiceImpl에서 연동하기위해 ShaUtils에 @Service를 적용시켜 
 <img th:src="${#strings.isEmpty(loginMember.profile)} ? '/profileImg/null.jpg' : ${loginMember.profile}" />
 ```
 
+**수정된 코드**
 ```diff
 - <img th:src="${#strings.isEmpty('*{profile}')} ? '/profileImg/null.jpg' : ${loginMember.profile}" />
 + <img th:src="${#strings.isEmpty(loginMember.profile)} ? '/profileImg/null.jpg' : ${loginMember.profile}" />

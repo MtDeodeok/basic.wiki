@@ -16,15 +16,15 @@ MemberServiceImpl에서 연동하기위해 ShaUtils에 @Service를 적용시켜 
 
 
 ## 회원가입시 프로필 이미지 등록
-img 태그에 기본값 지정 후 input 타입 file로 이미지 파일을 업로드 받음.  
+img 태그에 기본값 지정 후 input 타입 file로 이미지 파일을 업로드 받음  
 업로드를 한 이미지 파일을 script를 사용하여 기본 이미지 부분을 변경  
 
 ## 파일을 서버에 저장하고 불러오기
 회원가입 화면에서 프로필 이미지 등록하기 위해 파일 업로드 부분을 생성  
 회원가입시 데이터 전달되는 것 확인
 
-원하던 경로 resources/static/profileImg  
-세션에서 뜨는 경로 c:/.../tomacat-docbase/...
+`원하던 경로 resources/static/profileImg`
+`세션에서 뜨는 경로 c:/.../tomacat-docbase/...`
 
 DB의 컬럼엔 경로(profileImg/id+파일명.확장자)로 저장되는 것 확인
 

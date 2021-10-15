@@ -13,7 +13,7 @@
 MemberServiceImpl에서 연동하기위해 ShaUtils에 @Service를 적용시켜 Bean으로 인식 시킴
 그 후 encodingPw를 만들어 전달받은 pw를 암호화 후 되돌려 받음
 
----------
+
 ## 회원가입시 프로필 이미지 등록
 img 태그에 기본값 지정 후 input 타입 file로 이미지 파일을 업로드 받음.  
 업로드를 한 이미지 파일을 script를 사용하여 기본 이미지 부분을 변경  

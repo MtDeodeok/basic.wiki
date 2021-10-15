@@ -34,13 +34,13 @@ MemberServiceImpl에서 연동하기위해 ShaUtils에 @Service를 적용시켜 
 프로필 이미지가 존재하는 경우는 문제가 없었으나, 기본 이미지 경로가 `unknown`으로 출력되는 문제가 발생함.
 
 **원인**
-1. 타임리프의 선택 변수 표현식(`*{}`)을 사용한 삼항 연산 처리에서 정확한 원인을 알 수 없는 결과가 나옴
+1. 타임리프의 선택 변수 표현식(`*{..}`)을 사용한 삼항 연산 처리에서 정확한 원인을 알 수 없는 결과가 나옴
 ```
 <img th:src="${#strings.isEmpty(loginMember.profile)} ? '/profileImg/null.jpg' : ${loginMember.profile}" />
 ```
 
 **해결**
-1. 선택 변수 표현식(`*{}`)에 사용 하는 방식을 변수 표현식(`${}`)으로 변경
+1. 선택 변수 표현식(`*{..}`)에 사용 하는 방식을 변수 표현식(`${..}`)으로 변경
 ```
 <img th:src="${#strings.isEmpty(loginMember.profile)} ? '/profileImg/null.jpg' : ${loginMember.profile}" />
 ```

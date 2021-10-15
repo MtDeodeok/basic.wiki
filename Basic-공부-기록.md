@@ -30,13 +30,13 @@ MemberServiceImpl에서 연동하기위해 ShaUtils에 @Service를 적용시켜 
 **해결**  
 경로 상에 각 폴더 존재 여부를 체크하여 생성하도록 처리함.
 
-### 로그인 후 이미지가 없는 경우 기본 이미지를 노출하려했으나 오류가 발생
+### 로그인 후 프로필 이미지가 없는 경우 기본 이미지를 노출하려 했으나 오류가 발생
 프로필 이미지가 존재하는 경우는 문제가 없었으나, 기본 이미지 경로가 `unknown`으로 출력되는 문제가 발생함.
 
 **원인**
 1. 타임리프의 선택 변수 표현식(`*{..}`)을 사용한 삼항 연산 처리에서 정확한 원인을 알 수 없는 결과가 나옴
 ```
-<img th:src="${#strings.isEmpty(loginMember.profile)} ? '/profileImg/null.jpg' : ${loginMember.profile}" />
+<img th:src="${#strings.isEmpty('*{profile}')} ? '/profileImg/null.jpg' : *{profile}" />
 ```
 
 **해결**
@@ -47,48 +47,6 @@ MemberServiceImpl에서 연동하기위해 ShaUtils에 @Service를 적용시켜 
 
 **수정된 코드**
 ```diff
-- <img th:src="${#strings.isEmpty('*{profile}')} ? '/profileImg/null.jpg' : ${loginMember.profile}" />
+- <img th:src="${#strings.isEmpty('*{profile}')} ? '/profileImg/null.jpg' : *{profile}" />
 + <img th:src="${#strings.isEmpty(loginMember.profile)} ? '/profileImg/null.jpg' : ${loginMember.profile}" />
 ```
-
-
------
------
-
-## 회원가입시 프로필 이미지 등록
-img 태그에 기본값 지정 후 input 타입 file로 이미지 파일을 업로드 받음  
-업로드를 한 이미지 파일을 script를 사용하여 기본 이미지 부분을 변경  
-
-## 파일을 서버에 저장하고 불러오기
-회원가입 화면에서 프로필 이미지 등록하기 위해 파일 업로드 부분을 생성  
-회원가입시 데이터 전달되는 것 확인
-
-`원하던 경로 resources/static/profileImg`
-`세션에서 뜨는 경로 c:/.../tomacat-docbase/...`
-
-DB의 컬럼엔 경로(profileImg/id+파일명.확장자)로 저장되는 것 확인
-
-#### 파일 저장을 위해 지속적인 검색
-결과 :
-1. 파일 경로를 다 작성하고 생성해 주는 것을 만들지 않아 경로가 없어 찾지 못 함
-2. 파일 경로를 지우고 실행 -> 이미지 저장되는 것 확인
-3. 파일 경로를 적어주고 폴더 없을 시 생성 코드 작성 후 실행 -> 폴더 생성 안되는 것 확인
-4. 원인을 찾던 중 파일 경로를 출력하도록 코드 작성 -> 경로의 구분자가 \로 되어있는 것 확인
-    (작성한 경로의 구분자는 폴더이름/였음)
-5. \로 변경 후 실행 -> 폴더 생성 후 이미지 저장되는 것 확인
-
-> 구분자 주의 할 것, OS에 따라 /와 \\를 구별해 사용해야 한다.
-> 절대 경로와 상대 경로에 따라 다르게 출력 될 수도 있으니 사용에 주의해야 한다.
-
-### 메인 페이지에서 이미지 불러오기
-
-삼항연산자 사용하여 기본 이미지 또는 DB에 있는 경로 가져와서 불러오기
- > 불러오는데 있어서 경로 지정이 잘못된 것을 확인하여 수정(절대경로가 DB에 저장됨)  
- > DB에 경로 저장을 안 한 경우 이미지 경로 인식이 안되는 현상이 확인됨  
-  `> 삼항연산자 조건과 결과 값 부분 수정`  
-  `> 다른 방식을 찾으며 여러 번의 수정을 거쳤으나 기존 삼항연산자를 사용한 방식을 만듦`
-
-* Message Expression : #{}
-* Variable Expression : ${}
-* Selection Variable Expression : *{}
-* Link URL Expression : @{}

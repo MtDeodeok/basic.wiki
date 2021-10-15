@@ -1,6 +1,9 @@
-### 로그인 회원가입 만들기
-암호화 관련 참고하여 만든 주소  
-https://mkyong.com/java/java-sha-hashing-example/
+# 로그인/회원가입
+
+## 비밀번호 암호화 방법
+
+> 암호화 관련 참고  
+> https://mkyong.com/java/java-sha-hashing-example/
 
 bytesToHex에서 반복 안 돌리고 처리 가능할지 여러가지로 작성해 봤으나
 결국 반복해야 하는 것을 확인
